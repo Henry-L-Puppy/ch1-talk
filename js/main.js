@@ -447,7 +447,14 @@ function remote() {
   onConn = status;
   onMsg = function (m) {
     if (m.t !== 'state' || typeof m.step !== 'number') return;
-    lastSeen = Date.now(); st = m;
+    lastSeen = Date.now();
+    // 刚按过翻页：在大屏确认之前，忽略旧状态，免得连按时被拉回去
+    if (pending !== null) {
+      if (m.step === pending) pending = null;
+      else if (Date.now() - pendingAt < 2500) { status(); return; }
+      else pending = null;
+    }
+    st = m;
     step = Math.max(0, Math.min(STEPS.length - 1, m.step | 0));
     curActs = Array.isArray(m.acts) ? m.acts : [];
     if (typeof m.el === 'number') { elBase = m.el; elAt = Date.now(); }
@@ -457,9 +464,10 @@ function remote() {
   var helloT = setInterval(function () { send(base + '/c', { t: 'hello' }); }, 2500);
   setTimeout(function () { send(base + '/c', { t: 'hello' }); }, 600);
 
+  var pending = null, pendingAt = 0;
   function go(n) {
     n = Math.max(0, Math.min(STEPS.length - 1, n));
-    step = n; draw();
+    step = n; pending = n; pendingAt = Date.now(); draw();
     send(base + '/c', { t: 'go', step: n });
     if (navigator.vibrate) navigator.vibrate(12);
   }
