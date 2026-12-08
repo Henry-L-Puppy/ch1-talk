@@ -121,13 +121,13 @@ function screen() {
   /* 抽签 */
   var today = new Date().toDateString();
   var DR = {};
-  try { DR = JSON.parse(localStorage.getItem('lt.draw') || '{}'); } catch (e) {}
+  try { localStorage.removeItem('lt.draw'); DR = JSON.parse(sessionStorage.getItem('lt.draw' + (QMODE ? 'q' : '')) || '{}'); } catch (e) {}
   if (DR.day !== today) DR = { day: today, map: {}, used: [] };
   var cfg = {};
   try { cfg = JSON.parse(localStorage.getItem('lt.cfg') || 'null') || {}; } catch (e) {}
   cfg.from = cfg.from || T.students.from; cfg.to = cfg.to || T.students.to;
   if (!cfg.exclude) cfg.exclude = T.students.exclude.slice();
-  function saveDR() { localStorage.setItem('lt.draw', JSON.stringify(DR)); }
+  function saveDR() { sessionStorage.setItem('lt.draw' + (QMODE ? 'q' : ''), JSON.stringify(DR)); }
   function pool(all) {
     var p = [];
     for (var n = cfg.from; n <= cfg.to; n++) if (cfg.exclude.indexOf(n) < 0 && (all || DR.used.indexOf(n) < 0)) p.push(n);
@@ -169,7 +169,7 @@ function screen() {
 
   /* 渲染 */
   function qHTML(s) {
-    var q = s.q, h = '<div class="q"><div class="ql">';
+    var q = s.q, h = '<div class="q' + (q.type === 'ESSAY' ? ' long-ans' : '') + '"><div class="ql">';
     h += '<div class="kick">' + esc(s.kick) + '</div>';
     var stem = q.stem;
     if (q.type === 'BF') stem = stem.replace(/_{3,}/, '<span class="blank" data-blank>' + q.answer.replace(/\s*\(.*\)/, '') + '</span>');
@@ -263,6 +263,7 @@ function screen() {
   function qState(si, f) {
     var s = S[si], q = s.q, a = acts[si] || {};
     var show = f >= 2 || a.ans;
+    var qbox = slideEl.querySelector('.q'); if (qbox) qbox.classList.toggle('showans', !!show);
     var ansEl = slideEl.querySelector('[data-ans]');
     if (ansEl) ansEl.classList.toggle('on', !!show);
     slideEl.querySelectorAll('[data-o]').forEach(function (o) {
@@ -348,7 +349,7 @@ function screen() {
     });
     if (n > 0 && qrOn && !fromRemote) toggleQR(false);
     if (fromRemote && qrOn) toggleQR(false);
-    try { history.replaceState(null, '', '?s=' + n + (params.get('broker') ? '&broker=' + encodeURIComponent(params.get('broker')) : '') + location.hash); } catch (e) {}
+    
     broadcast();
   }
   function act(id) {
@@ -405,7 +406,7 @@ function screen() {
     else if (k === 's' || k === 'S') openSettings();
     else if ((k === 'd' || k === 'D') && S[curSlide].k === 'q') doDraw(S[curSlide].id, false);
     else if (k === 'a' || k === 'A') { if (S[curSlide].acts.length) act(S[curSlide].acts[0].id); }
-    else if (k === 'r' || k === 'R') { DR = { day: today, map: {}, used: [] }; saveDR(); applyFrag(curSlide, STEPS[cur].f); toast('已清空抽号记录'); broadcast(); }
+    else if (k === 'r' || k === 'R') { DR = { day: today, map: {}, used: [] }; saveDR(); acts = {}; applyFrag(curSlide, STEPS[cur].f); toast('已清空抽号记录'); broadcast(); }
     else if (/^[1-9]$/.test(k)) { var ac = S[curSlide].acts[+k - 1]; if (ac) act(ac.id); }
   });
   stage.addEventListener('click', function (e) {
@@ -421,6 +422,7 @@ function screen() {
     else if (m.t === 'redraw' && S[curSlide].k === 'q') doDraw(S[curSlide].id, false);
     else if (m.t === 'hello') { if (qrOn && cur > 0) toggleQR(false); broadcast(); }
     else if (m.t === 'timer') { t0 = Date.now(); broadcast(); }
+    else if (m.t === 'reset') { DR = { day: today, map: {}, used: [] }; saveDR(); acts = {}; t0 = null; if (cur === 0) applyFrag(0, 0); else go(0); toast('已清空：抽号记录、答案、高亮、计时'); broadcast(); }
   };
   onConn = function () { $('dot').className = 'dot' + (connCount ? ' on' : ''); };
   relay(base + '/c');
@@ -512,6 +514,7 @@ function remote() {
     var c = ol.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' });
   };
   $('rListX').onclick = function () { $('rList').hidden = true; };
+  $('rReset').onclick = function () { $('rList').hidden = true; send(base + '/c', { t: 'reset' }); step = 0; pending = 0; pendingAt = Date.now(); curActs = []; draw(); };
 
   function titleOf(s) {
     if (s.title) return s.title;
