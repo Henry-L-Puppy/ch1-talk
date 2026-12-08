@@ -38,4 +38,7 @@ os.makedirs(SINGLE, exist_ok=True)
 out = SINGLE + '/第1章讲题_1.1-1.5_双屏遥控.html'
 open(out, 'w', encoding='utf-8').write(html)
 open(SINGLE + '/第1章_只有题目_1.1-1.5_双屏遥控.html', 'w', encoding='utf-8').write(html.replace('<script>', '<script>window.TALK_MODE="q";</script><script>', 1))
+fh = open(SRC + '/functions.html', encoding='utf-8').read()
+fh = re.sub(r'url\((assets/[^)]+)\)', lambda m: 'url(%s)' % datauri(SRC + '/' + m.group(1)), fh)
+open(SINGLE + '/第1章_语言功能三栏对照.html', 'w', encoding='utf-8').write(fh)
 print('dist ok; single', os.path.getsize(out) // 1024, 'KB')

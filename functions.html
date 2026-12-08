@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>语言功能三栏对照 · Jakobson × 课本 × Halliday</title>
+<style>
+@font-face{font-family:"Fell";src:url(assets/fonts/im-fell-english-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Fell";font-style:italic;src:url(assets/fonts/im-fell-english-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Fell SC";src:url(assets/fonts/im-fell-english-sc-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Fell Canon";src:url(assets/fonts/im-fell-french-canon-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Pinyon";src:url(assets/fonts/pinyon-script-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"LatinT";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Times");unicode-range:U+0000-024F,U+2013-2014,U+2019}
+:root{--paper:#F2EAD0;--page:#FBF6E6;--ink:#351903;--ink2:#6B4A22;--ink3:#8C6E46;--moss:#365004;--apple:#8DA432;--flax:#EDE383;--gold:#925E06;--rule:rgba(53,25,3,.18);--rule2:rgba(53,25,3,.3);
+--zh:"LatinT","Songti SC","STSong","Noto Serif SC","SimSun",serif;--en:"Times New Roman",Times,serif;--sc:"Fell SC","Fell",serif;--disp:"Fell Canon","Fell",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper) url(assets/img/paper.webp) 0 0/600px;background-blend-mode:multiply;color:var(--ink);font-family:var(--zh);font-size:17px;line-height:1.6}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 22px 60px}
+.frame{background:rgba(251,246,230,.9);border:2px solid var(--moss);outline:1px solid rgba(146,94,6,.5);outline-offset:-8px;padding:30px 34px 36px}
+.kick{font-family:var(--sc);color:var(--gold);letter-spacing:.08em;font-size:16px}
+h1{font-size:34px;margin:2px 0 4px;line-height:1.25}
+.sub{font-family:"Fell";font-style:italic;color:var(--moss);font-size:20px;margin-bottom:20px}
+h2{font-size:24px;margin:28px 0 10px;color:var(--moss);border-bottom:1px solid var(--rule2);padding-bottom:4px}
+b{color:var(--moss)}
+.en{font-family:var(--en)}
+i.en{font-style:italic}
+.why{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.card{background:var(--page);border:1px solid var(--rule2);padding:14px 18px;box-shadow:0 10px 22px -18px rgba(53,25,3,.6)}
+.card h3{margin:0 0 2px;font-size:21px}
+.card .who{font-family:var(--sc);color:var(--gold);font-size:14px;letter-spacing:.05em;margin-bottom:8px}
+.card p{margin:6px 0}
+.card .q{background:rgba(237,227,131,.45);padding:6px 10px;margin:8px 0;border-left:3px solid var(--gold)}
+.card .q b{color:var(--ink)}
+.one{margin:16px 0 0;padding:12px 18px;background:var(--moss);color:var(--flax);font-size:19px}
+.one b{color:#fff}
+/* 大表 */
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;border:1px solid var(--rule2);margin-top:8px;background:var(--page)}
+.grid>div{padding:10px 12px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);min-height:52px}
+.grid>div:nth-child(4n){border-right:0}
+.grid .h{background:var(--moss);color:var(--flax);font-family:var(--sc);font-size:16px;letter-spacing:.05em;position:sticky;top:0;z-index:2}
+.grid .h small{display:block;font-family:var(--zh);font-size:13px;color:#D9D08F;letter-spacing:0}
+.fn{font-family:var(--en);font-weight:700;font-size:19px;color:var(--moss)}
+.fn small{font-family:var(--zh);font-weight:400;font-size:14px;color:var(--ink2);margin-left:4px}
+.note{font-size:14px;color:var(--ink2);line-height:1.5;margin-top:3px}
+.none{color:#b3a37f;font-style:italic;font-size:15px}
+.ex{font-family:var(--en);font-style:italic}
+.ex .zh{font-family:var(--zh);font-style:normal;color:var(--ink2);font-size:15px}
+.band{grid-column:1/-1;background:rgba(141,164,50,.18);font-family:var(--sc);color:var(--moss);font-size:15px;letter-spacing:.05em;padding:6px 12px!important;min-height:0!important}
+.band span{font-family:var(--zh);letter-spacing:0;color:var(--ink2);font-size:14px;margin-left:8px}
+.warn{background:rgba(246,233,201,.9)!important}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--gold);color:var(--gold);padding:0 6px;margin-left:6px;vertical-align:2px;font-family:var(--zh)}
+.tag.m{border-color:var(--moss);color:var(--moss)}
+.legend{font-size:15px;color:var(--ink2);margin:8px 0 0}
+.tests{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tests div{background:var(--page);border:1px solid var(--rule2);padding:10px 14px;font-size:16px}
+.tests div b{display:block;font-size:17px}
+.foot{margin-top:26px;font-size:14px;color:var(--ink3)}
+@media (max-width:900px){
+ body{font-size:16px}
+ .why,.tests{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr;font-size:15px}
+ .grid .h:nth-child(3),.grid .h:nth-child(4){display:none}
+ .grid>div{border-right:1px solid var(--rule)!important}
+ .grid .c3::before{content:"Halliday · ";font-family:var(--sc);color:var(--gold);font-size:13px}
+ .grid .c4::before{content:"例子 · ";font-family:var(--sc);color:var(--gold);font-size:13px}
+ .grid .c3,.grid .c4{background:rgba(242,234,208,.55)}
+ h1{font-size:26px}
+ .wrap{padding:8px 6px 30px} .frame{padding:16px 14px 20px;outline-offset:-5px}
+}
+</style>
+</head>
+<body><div class="wrap"><div class="frame">
+
+<div class="kick">1.5 Functions of Language · 对照总图</div>
+<h1>Jakobson、课本、Halliday：三套“语言功能”放在一起看</h1>
+<div class="sub">Who asked which question, and how the three lists line up.</div>
+
+<h2>一、他们各自在回答什么问题</h2>
+<div class="why">
+ <div class="card">
+  <h3>Jakobson 的六功能（1960）</h3>
+  <div class="who">Roman Jakobson · 俄国形式主义 → 布拉格学派</div>
+  <div class="q">他想回答：<b>一段话凭什么成了“诗”？</b></div>
+  <p>1958 年美国印第安纳大学开了一场“文体”研讨会，他做总结发言，后来发表为 <i class="en">Linguistics and Poetics</i>（1960）。他要证明诗学属于语言学，就得先说明“诗的功能”只是语言诸多功能中的一种。</p>
+  <p>做法：借用当时通信理论的交际模型（发送者、接收者、渠道、代码、信息），列出任何言语事件都有的<b>六个要素</b>，每个要素对应一种功能。前三个来自德国心理学家 Bühler（1934）的表达、呼唤、描述三功能，再加上 poetic、phatic（借自 Malinowski）、metalingual。</p>
+  <p><b>分法：</b>看一句话把注意力放在哪个要素上，哪个功能就<b>占主导</b>。一句话往往同时有几种，按主导的那个归类。</p>
+ </div>
+ <div class="card">
+  <h3>Halliday 的三大元功能（1970 前后）</h3>
+  <div class="who">M. A. K. Halliday · 伦敦学派 → 系统功能语言学</div>
+  <div class="q">他想回答：<b>语言为什么长成现在这个样子？</b></div>
+  <p>他分析英语小句语法时发现，一个小句里有三套互相独立的选择系统：及物性（谁对谁做了什么）、语气和情态（陈述还是提问、有多肯定）、主位和信息（从哪儿说起）。他认为这说明语言系统本身就是为三种用途组织起来的。</p>
+  <p>他还观察自己儿子 Nigel 学说话，先列出儿童语言的七种功能（<i class="en">Learning How to Mean</i>, 1975），再说明成人语言把它们概括成了三大元功能。课本 1.5.2 引的那段话，就出自他 1970 年收在 Lyons 编的书里的文章。</p>
+  <p><b>分法：</b>每一句话<b>同时</b>实现三种元功能，不用挑一个。</p>
+ </div>
+ <div class="card">
+  <h3>课本的七功能</h3>
+  <div class="who">胡壮麟主编 · 为了讲课方便的综合清单</div>
+  <div class="q">编者想解决：<b>怎么把各家说法讲成一份好记的清单？</b></div>
+  <p>课本自己说：“Our list below is a summary for the convenience of presentation. The categories can still be somewhat overlapping.” 也就是说这份清单本来就是拼起来的，有重叠是正常的。</p>
+  <p>七个功能各有出处：Jakobson、Halliday、Austin 和 Searle 的言语行为理论、Malinowski、Crystal、Nida。胡壮麟本人曾在悉尼跟随 Halliday 学习，所以课本里 Halliday 的分量很重，interpersonal 被当成一个大类。</p>
+  <p><b>分法：</b>按日常用途列，interpersonal 底下还套着 performative、emotive、phatic 三个侧面。</p>
+ </div>
+</div>
+<div class="one">一句话记区别：<b>Jakobson 给一句话挑一个主要功能</b>；<b>Halliday 说一句话同时有三层</b>；<b>课本是把两家和别人的说法拼成的讲课清单</b>。</div>
+
+<h2>二、三栏对照：概念相同的放在同一行</h2>
+<div class="grid">
+ <div class="h">Jakobson 1960<small>言语事件六要素 → 六功能</small></div>
+ <div class="h">课本 1.5<small>七功能（为讲课方便）</small></div>
+ <div class="h">Halliday<small>三大元功能</small></div>
+ <div class="h">例子<small>English + 中文</small></div>
+
+ <div class="band">讲世界上的事 <span>传递信息、描述经验</span></div>
+ <div class="c1"><div class="fn">referential <small>指称</small></div><div class="note">要素：context 语境</div></div>
+ <div class="c2"><div class="fn">informative <small>信息</small></div><div class="note">1.5.1；课本说也叫 ideational function</div></div>
+ <div class="c3"><div class="fn">ideational <small>概念</small></div></div>
+ <div class="c4 ex">Water boils at 100 degrees Centigrade.<br><span class="zh">“明天下午三点考试。”</span></div>
+
+ <div class="band">处理人和人的关系 <span>课本：interpersonal 是大类，下面几行都是它的侧面</span></div>
+ <div class="c1"><div class="fn">conative <small>意动</small></div><div class="note">要素：addressee 受话人</div></div>
+ <div class="c2"><div class="fn">interpersonal <small>人际</small></div><div class="note">1.5.2；称呼、身份表达都在这里。课本没有单列 conative</div></div>
+ <div class="c3"><div class="fn">interpersonal <small>人际</small></div></div>
+ <div class="c4 ex">Close the door, please. · Dear Professor…<br><span class="zh">“王老师您好”和“老王”，关系不同；球迷齐喊口号，标明“我们是一伙的”</span></div>
+
+ <div class="c1"><div class="fn">emotive <small>情感</small></div><div class="note">要素：addresser 发话人</div></div>
+ <div class="c2"><div class="fn">emotive <small>感情</small></div><div class="note">1.5.4；也叫 expressive。Nida：信息交换不到 20%</div></div>
+ <div class="c3"><div class="fn">interpersonal <small>人际</small></div></div>
+ <div class="c4 ex">Ouch! · Damn it! · Wow!<br><span class="zh">撞到桌角喊“哎哟”；直播间刷“破防了”</span></div>
+
+ <div class="c1"><div class="fn">phatic <small>寒暄</small></div><div class="note">要素：contact 接触渠道</div></div>
+ <div class="c2"><div class="fn">phatic communion <small>寒暄交谈</small></div><div class="note">1.5.5；术语来自 Malinowski（1923）</div></div>
+ <div class="c3"><div class="fn">interpersonal <small>人际</small></div></div>
+ <div class="c4 ex">A nice day, isn’t it? · Bless you. · Hello, do you hear me?<br><span class="zh">“吃了吗”“在吗”“嗯嗯”</span></div>
+
+ <div class="c1"><div class="none">没有对应<br><span class="note">来自 Austin / Searle 言语行为理论</span></div></div>
+ <div class="c2"><div class="fn">performative <small>施为</small></div><div class="note">1.5.3；说话就是做事，改变身份或“控制现实”</div></div>
+ <div class="c3"><div class="fn">interpersonal <small>人际</small></div><div class="note">课本把它算作人际功能的一个侧面</div></div>
+ <div class="c4 ex">I now pronounce you husband and wife.<br><span class="zh">法官宣判；打碎碗说“碎碎（岁岁）平安”</span></div>
+
+ <div class="band">玩语言本身 <span>为了好听、好玩</span></div>
+ <div class="c1"><div class="fn">poetic <small>诗学</small></div><div class="note">要素：message 信息本身；Jakobson 最关心的就是这一个</div></div>
+ <div class="c2"><div class="fn">recreational <small>娱乐</small></div><div class="note">1.5.6；课本自己说接近 poetic function</div></div>
+ <div class="c3"><div class="none">没有单列</div></div>
+ <div class="c4 ex">I like Ike.（押韵竞选口号）<br><span class="zh">婴儿咿呀、《刘三姐》对歌、“点兵点将，骑马打仗”</span></div>
+
+ <div class="band">谈论语言本身</div>
+ <div class="c1"><div class="fn">metalingual <small>元语言</small></div><div class="note">要素：code 代码</div></div>
+ <div class="c2"><div class="fn">metalingual <small>元语言</small></div><div class="note">1.5.7 前半段</div></div>
+ <div class="c3"><div class="none">没有单列</div></div>
+ <div class="c4 ex">I use the word “book” to talk about the sign itself. · What do you mean by “phatic”?<br><span class="zh">“‘书’有四画”；“别阴阳怪气的”</span></div>
+
+ <div class="band">组织话语 <span>课本这里放错了位置</span></div>
+ <div class="c1 warn"><div class="none">没有对应</div></div>
+ <div class="c2 warn"><div class="fn">（metalingual） <span class="tag">课本归类有误</span></div><div class="note">1.5.7 后半段：lion / unicorn 换语序的例子，课本说它是 metalingual，并与主位功能相契合</div></div>
+ <div class="c3 warn"><div class="fn">textual <small>语篇</small></div><div class="note">组织信息、贴合上下文；主位（theme）就在这里</div></div>
+ <div class="c4 warn ex">The lion chased the unicorn all round the town. → All around the town the lion chased the unicorn.<br><span class="zh">意思没变，只换了说话的起点（主位），属于 textual。考试按课本答 metalingual</span></div>
+</div>
+<p class="legend">读法：横着看是“同一个概念在三套里叫什么”；竖着看是“一套框架的全貌”。灰色斜体表示那套框架没有这个类。Halliday 一栏写 interpersonal 的几行，在他那里都归同一个元功能，课本把它拆成了好几个。</p>
+
+<h2>三、两个容易卡住的点</h2>
+<div class="why" style="grid-template-columns:1fr 1fr">
+ <div class="card"><h3>同一句话，在两套框架里怎么分析</h3>
+  <p class="ex en">Honestly, I think the exam will be easy tomorrow.</p>
+  <p><b>Jakobson：</b>挑主导功能。这句主要在讲一件事，按 referential 归类；I think 带一点 emotive 色彩。</p>
+  <p><b>Halliday：</b>三层同时都有。the exam will be easy tomorrow 是 ideational；I think 和陈述语气是 interpersonal；把 Honestly 放句首当出发点是 textual。</p>
+ </div>
+ <div class="card"><h3>“Hello, do you hear me?” 到底算哪个</h3>
+  <p>课本 Jakobson 那张图把它放在 metalingual 下面。Jakobson 原文里，这句是 phatic 的例子：它在检查渠道通不通。metalingual 指谈论语言本身，比如“你说的 phatic 是什么意思”。</p>
+  <p>考试直接考那张图就按课本答，自己理解时知道它更接近 phatic。</p>
+ </div>
+</div>
+
+<h2>四、做题时这样认</h2>
+<div class="tests">
+ <div><b>informative</b>陈述一个事实</div>
+ <div><b>interpersonal</b>称呼、表明身份、口号</div>
+ <div><b>performative</b>说一句话就改变了身份或“现实”</div>
+ <div><b>emotive</b>发泄或表达情绪，可以没有听众</div>
+ <div><b>phatic</b>打招呼、聊天气，拿掉字面意思照样起作用</div>
+ <div><b>recreational</b>为了好玩、好听而说</div>
+ <div><b>metalingual</b>谈论语言或词本身</div>
+ <div><b>Halliday 三个</b>ideational · interpersonal · textual</div>
+</div>
+
+<div class="foot">依据：胡壮麟《语言学教程》第五版 1.5；Jakobson, “Closing Statement: Linguistics and Poetics” (1960)；Halliday, “Language Structure and Language Function” (1970)，<i>Learning How to Mean</i> (1975)。</div>
+</div></div></body></html>
