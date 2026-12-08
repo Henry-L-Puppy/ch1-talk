@@ -8,6 +8,14 @@ if (params.get('broker')) T.brokers = [params.get('broker')];
 var $ = function (id) { return document.getElementById(id); };
 
 /* ---------- 步骤表 ---------- */
+var QMODE = window.TALK_MODE === 'q';
+if (QMODE) {
+  T.topic = T.topic + 'q';
+  T.slides = [{ k: 'cover', sec: 0, plate: 'ranunculus', pm: 'side', min: 0.3, kick: 'Cover', qcover: true,
+    notes: '大家好，下面讲我们组出的 26 道题。每道题先看题，再<b>随机抽学号</b>回答，最后公布答案。' }]
+    .concat(T.slides.filter(function (s) { return s.k === 'q'; }))
+    .concat([{ k: 'end', sec: 5, plate: 'anemone', pm: 'side', min: 0.2, kick: 'Finis', notes: '谢谢大家。' }]);
+}
 var S = T.slides;
 S.forEach(function (s) {
   if (s.k === 'q') {
@@ -19,7 +27,7 @@ S.forEach(function (s) {
     s.min = s.min || base;
     s.kick = 'Quaestio · ' + q.typeName + ' ' + q.num;
     s.acts = [{ id: 'ans', label: '大屏显示答案' }];
-    if (q.type === 'ESSAY' || q.type === 'TE') s.acts.push({ id: 'hlkey', label: '高亮答题关键词' });
+    if (q.type === 'ESSAY' || q.type === 'TE') s.acts.push({ id: 'hlkey', label: '高亮讲解（答题关键词）' });
   }
   s.frags = s.frags || 0;
   s.acts = s.acts || [];
@@ -141,7 +149,7 @@ function screen() {
   /* 进度条 */
   var segs = T.secs.map(function (name, si) {
     var n = S.filter(function (s) { return s.sec === si; }).reduce(function (a, s) { return a + (s.min || .5); }, 0);
-    var d = document.createElement('div'); d.className = 'seg'; d.style.setProperty('--w', Math.max(n, .6));
+    var d = document.createElement('div'); d.className = 'seg'; if (!n) d.style.display = 'none'; d.style.setProperty('--w', Math.max(n, .6));
     d.innerHTML = '<i></i>'; d.title = name; $('prog').appendChild(d); return d;
   });
   $('pgAll').textContent = pad(S.length);
@@ -175,7 +183,7 @@ function screen() {
     else if (q.type === 'TE') av = '<div class="av long">' + keyify(q.answer, q.id) + '</div>';
     else av = '<div class="av">' + q.answer + '</div>';
     if (q.alist.length) av = av.replace(/<li>/g, '<li>');
-    var ax = q.expl && q.type !== 'ESSAY' ? '<div class="ax en">' + q.expl + '</div>' : (q.type === 'ESSAY' && q.expl ? '<div class="ax en hl-t" data-act="hlkey">' + q.expl + '</div>' : '');
+    var ax = q.zx ? '<div class="ax' + (q.type === 'ESSAY' || q.type === 'TE' ? ' hl-t" data-act="hlkey' : '') + '"><span class="axl">讲解</span>' + q.zx + '</div>' : '';
     h += '<div class="ans" data-ans><div class="al">Answer</div>' + av + ax + '</div>';
     h += '</div><div class="draw"><div class="qid">' + q.id + '</div><div class="medal" id="medal"><span class="num wait" id="mnum">?</span></div><div class="lab" id="mlab">Sors · 随机抽号</div><div class="lab2" id="mlab2">按“下一步”抽学号</div></div></div>';
     return h;
@@ -223,6 +231,9 @@ function screen() {
       h = '<div class="cover"><div class="orn"></div><div class="capn">Capitulum I</div><h1>第一章 · 1.1–1.5</h1><div class="ent">Invitations to Linguistics</div>' +
         '<div class="meta">为什么学语言 · 语言是什么 · <b>识别特征</b> · 起源 · <b>功能</b><br>知识梳理 + 26 道题 · 随机抽学号作答</div>' +
         '<div class="hint"><kbd>→</kbd> 下一步　<kbd>←</kbd> 上一步　<kbd>F</kbd> 全屏　<kbd>Q</kbd> 二维码　<kbd>S</kbd> 抽号设置　<kbd>D</kbd> 重抽</div></div>';
+      if (s.qcover) h = h.replace('知识梳理 + 26 道题 · 随机抽学号作答', '<b>题目讲解</b> · 26 道题 · 随机抽学号作答').replace('为什么学语言 · 语言是什么 · <b>识别特征</b> · 起源 · <b>功能</b><br>', 'True or False · Multiple Choice · Blank Filling · Term Explanation · Essay<br>');
+    } else if (s.k === 'end') {
+      h = '<div class="cover"><div class="capn">Finis</div><h1>谢谢大家</h1><div class="ent">Invitations to Linguistics · 1.1–1.5</div><div class="endorn"></div></div>';
     } else if (s.k === 'q') h = qHTML(s);
     else if (s.k === 'mind') h = mindHTML(s);
     else h = '<div class="kick">' + esc(s.kick) + '</div>' + s.html;
@@ -428,6 +439,7 @@ function screen() {
    ===================================================================== */
 function remote() {
   $('remote').hidden = false;
+  if (QMODE) { var tEl = $('rEl').parentNode; tEl.lastChild.textContent = ' / 约 ' + Math.round(acc) + ' 分钟'; }
   document.title = '遥控 · ' + ROOM;
   var base = T.topic + '/' + ROOM;
   var step = 0, st = null, lastSeen = 0, elBase = 0, elAt = 0, curActs = [];
@@ -504,6 +516,7 @@ function remote() {
   function titleOf(s) {
     if (s.title) return s.title;
     if (s.k === 'cover') return '封面';
+    if (s.k === 'end') return '结束';
     var m = (s.html || '').match(/<h1>([\s\S]*?)<\/h1>/);
     return m ? m[1].replace(/<br>/g, ' ').replace(/<[^>]+>/g, '') : '';
   }
@@ -541,7 +554,7 @@ function remote() {
       if (q.type === 'MCQ') h += '<div class="a">' + q.answer + ' · ' + q.opts['ABCD'.indexOf(q.answer.trim()[0])] + '</div>';
       else if (q.alist.length) h += '<ul>' + q.alist.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
       else h += '<div class="a"' + (q.answer.length > 60 ? ' style="font-weight:400;font-size:17px;color:var(--ink)"' : '') + '>' + q.answer + '</div>';
-      if (q.expl) h += '<div class="x en">' + q.expl + '</div>';
+      if (q.zx) h += '<div class="x">' + q.zx + '</div>';
       $('rAns').innerHTML = h; $('rAns').hidden = false;
       var stemTxt = '<p class="en" style="font-family:var(--en)">' + q.stem + (q.dlg.length ? '<br>' + q.dlg.join('<br>') : '') + (q.opts.length ? '<br>' + q.opts.map(function (o, i) { return 'ABCD'[i] + '. ' + o; }).join('　') : '') + '</p>';
       $('rNotes').innerHTML = stemTxt + '<p><span class="cue">流程</span>读题 → 下一步抽号，请同学回答 → 下一步公布答案（或点上面“大屏显示答案”）。有人缺席点“重抽”。</p>';

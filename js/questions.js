@@ -14,7 +14,8 @@ window.QUESTIONS = {
   "answer": "False",
   "alist": [],
   "expl": "The ability to acquire language is innate, but the details of a particular language must be learned from the people around us; a child of Chinese parents raised in England grows up speaking English.",
-  "stemKind": "Statement"
+  "stemKind": "Statement",
+  "zx": "习得语言的<b>能力</b>是天生的（innate），但具体某种语言的细节要靠后天从身边的人那里学来（cultural transmission）。父母是中国人、在英国长大的孩子说的是英语。"
  },
  "BF1": {
   "n": 2,
@@ -30,7 +31,8 @@ window.QUESTIONS = {
   "answer": "verbal",
   "alist": [],
   "expl": "The textbook’s “barest definition”: language is a means of verbal communication, both instrumental and social/conventional.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "这是课本给的最简定义（barest definition）：语言是 <b>verbal communication</b> 的手段。它既是 instrumental（有目的的行为），也是 social and conventional（要靠社会约定）。"
  },
  "TF2": {
   "n": 3,
@@ -46,7 +48,8 @@ window.QUESTIONS = {
   "answer": "False",
   "alist": [],
   "expl": "Speech is primary; one of the eight fundamental views in 1.1 is that “writing is derivative of speech.”",
-  "stemKind": "Statement"
+  "stemKind": "Statement",
+  "zx": "口语才是第一位的（speech is primary）。1.1 的八条基本观点里有一条就是 <b>Writing is derivative of speech</b>：文字派生于口语。"
  },
  "MCQ1": {
   "n": 4,
@@ -67,7 +70,8 @@ window.QUESTIONS = {
   "answer": "B",
   "alist": [],
   "expl": "The link between a word’s sound and its meaning is arbitrary, fixed by convention.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": ""
  },
  "TF3": {
   "n": 5,
@@ -83,7 +87,8 @@ window.QUESTIONS = {
   "answer": "False",
   "alist": [],
   "expl": "Many of the world’s 6,000+ languages have no writing system at all; writing is derivative of speech.",
-  "stemKind": "Statement"
+  "stemKind": "Statement",
+  "zx": "世界上 6000 多种语言里，很多根本没有文字系统。文字是从口语派生出来的（derivative of speech），不是每种语言都有。"
  },
  "ESSAY1": {
   "n": 6,
@@ -103,7 +108,8 @@ window.QUESTIONS = {
    "So every definition has its own emphasis and none is free from limitations. The textbook gives only the barest one: language is a means of verbal communication. It is instrumental (a purposeful act), social and conventional (a social semiotic that needs shared understanding of interaction), and shaped by biological, cognitive, psycho-social and environmental factors."
   ],
   "expl": "Key words to hit: too general / many senses / every definition has its own emphasis / barest definition.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "答题关键词：<b>too general</b>（language 这个词太笼统，义项太多）、<b>many senses</b>（词典列了好几种意思，还有 multimodal 的扩展）、<b>every definition has its own emphasis</b>（每种定义各有侧重，都有局限），最后落到课本的 barest definition：a means of verbal communication。"
  },
  "TF4": {
   "n": 7,
@@ -119,7 +125,8 @@ window.QUESTIONS = {
   "answer": "False",
   "alist": [],
   "expl": "Sign languages are full human languages with words, grammar and all the design features; “verbal” means using words, not only using the voice.",
-  "stemKind": "Statement"
+  "stemKind": "Statement",
+  "zx": "手语（sign language）是完整的人类语言，有词、有语法，也具备各项 design features。verbal 的意思是“用词语的”，不等于“用嗓子发声的”，所以聋哑人的手语也是语言。"
  },
  "TE1": {
   "n": 8,
@@ -135,7 +142,8 @@ window.QUESTIONS = {
   "answer": "The defining properties of human language that tell the difference between human language and any system of animal communication. The frequently discussed ones are arbitrariness, duality, creativity and displacement.",
   "alist": [],
   "expl": "",
-  "stemKind": "Term"
+  "stemKind": "Term",
+  "zx": "关键词：<b>defining properties</b>（定义人类语言的特征）、区别于 <b>animal communication</b>。课本讲的四条：arbitrariness、duality、creativity、displacement，来自 Hockett（1960）。"
  },
  "TF5": {
   "n": 9,
@@ -151,7 +159,8 @@ window.QUESTIONS = {
   "answer": "False",
   "alist": [],
   "expl": "Birds, bees, crabs and spiders communicate too (1.3.3), but only a small, limited set of messages; language is unique to humans, communication is not.",
-  "stemKind": "Statement"
+  "stemKind": "Statement",
+  "zx": "鸟、蜜蜂、螃蟹、蜘蛛都会交流（1.3.3），只是能传递的信息很少、很固定。<b>交流</b>不是人类独有的，<b>语言</b>才是。"
  },
  "MCQ2": {
   "n": 10,
@@ -172,7 +181,8 @@ window.QUESTIONS = {
   "answer": "B",
   "alist": [],
   "expl": "<i>Rumble</i>, <i>crash</i> and <i>bang</i> are onomatopoeic and imitate a sound to some degree; nothing in the sound of <i>tree</i> resembles a tree.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "rumble、crash、bang 都是拟声词（onomatopoeic），多少模仿了声音；tree 的读音跟“树”毫无关系，所以完全任意（entirely arbitrary）。"
  },
  "TE2": {
   "n": 11,
@@ -188,7 +198,8 @@ window.QUESTIONS = {
   "answer": "A design feature first discussed by Saussure: the forms of linguistic signs bear no natural relationship to their meaning (we cannot explain why a book is called /bʊk/). Arbitrariness has levels: it is strongest between sounds and meanings, while syntax is less arbitrary because word order can follow the order of events. Its other side is convention: once a form is fixed, speakers must use it.",
   "alist": [],
   "expl": "",
-  "stemKind": "Term"
+  "stemKind": "Term",
+  "zx": "关键词：Saussure、<b>no natural relationship</b>（形式和意义没有天然联系）、<b>levels</b>（分程度：音义之间最任意，句法没那么任意，因为语序会跟着事件顺序走）、<b>convention</b>（任意性的另一面是规约性，约定了就得照着用）。"
  },
  "BF2": {
   "n": 12,
@@ -204,7 +215,8 @@ window.QUESTIONS = {
   "answer": "creativity (also called productivity)",
   "alist": [],
   "expl": "Creativity comes from duality and recursiveness.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "创造性（creativity，也叫 productivity）有两个来源：<b>duality</b>（二层性）和 <b>recursiveness</b>（递归性）。旧词能表达新意思，有限的规则能造出无限的句子。"
  },
  "TE3": {
   "n": 13,
@@ -220,7 +232,8 @@ window.QUESTIONS = {
   "answer": "The property of having two levels of structure, such that units of the primary level (meaningful units such as words) are composed of elements of the secondary level (meaningless sounds), and each level has its own principles of organization (Lyons 1981). Animal calls have meaning but cannot be broken into smaller elements, so they lack duality.",
   "alist": [],
   "expl": "",
-  "stemKind": "Term"
+  "stemKind": "Term",
+  "zx": "关键词：<b>two levels</b>（两层结构）。下层是 <b>secondary</b> 的、本身没有意义的音（meaningless sounds），组合成上层 <b>primary</b> 的、有意义的单位（如词），每层有自己的组织规则（Lyons 1981）。动物叫声只有一层、拆不开，所以没有二层性。"
  },
  "ESSAY2": {
   "n": 14,
@@ -240,7 +253,8 @@ window.QUESTIONS = {
    "Without duality, every meaning would need its own separate, indivisible signal, like animal calls. Language would be as limited as an animal communication system: it could not produce the large number of sound combinations (words) that are distinct in meaning, and could express only a small fixed set of messages."
   ],
   "expl": "The bank answer says “around 48” sounds; the 5th edition says around 40. Either is accepted if you add “depending on accent.”",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "答题思路：先说好处，二层性带来巨大的 <b>productive power</b>，大约 40 个音组成几万个词，再组成无穷的句子和语篇，即“<b>infinite use of finite means</b>”；再说语言因此是 hierarchical 的；最后回答假设题：没有二层性，每个意思都得有一个独立的整体信号，就会像动物叫声一样表达力有限。题库答案写 48 个音（旧说法），课本第五版写约 40 个，加一句 depending on accent 就都对。"
  },
  "MCQ3": {
   "n": 15,
@@ -261,7 +275,8 @@ window.QUESTIONS = {
   "answer": "C",
   "alist": [],
   "expl": "Displacement lets us talk about things not present in time and space, such as Confucius or the North Pole.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "题干信号词 <b>time and place</b>：能谈论不在此时此地的事物，就是移位性（displacement），比如谈孔子、谈北极。"
  },
  "TE4": {
   "n": 16,
@@ -277,7 +292,8 @@ window.QUESTIONS = {
   "answer": "Human languages enable their users to symbolize objects, events and concepts which are not present (in time and space) at the moment of communication. Animal communication is under “immediate stimulus control,” while human language is stimulus-free. Displacement lets us handle generalizations and abstractions such as truth and beauty.",
   "alist": [],
   "expl": "",
-  "stemKind": "Term"
+  "stemKind": "Term",
+  "zx": "关键词：<b>not present (in time and space)</b>（谈论不在眼前的事物）、动物受 <b>immediate stimulus control</b>（即时刺激控制），人类语言是 <b>stimulus-free</b> 的；好处是能处理概括和抽象概念（truth、beauty）。"
  },
  "MCQ4": {
   "n": 17,
@@ -298,7 +314,8 @@ window.QUESTIONS = {
   "answer": "D",
   "alist": [],
   "expl": "Animal signals respond to an immediate stimulus; the dog lacks displacement.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "狗只对眼前的刺激（here and now）叫，不会为“失去的爱”或“丢掉的骨头”难过，说明它的交流没有移位性（displacement）。"
  },
  "BF3": {
   "n": 18,
@@ -314,7 +331,8 @@ window.QUESTIONS = {
   "answer": "yo-he-ho",
   "alist": [],
   "expl": "Compare “bow-wow” (imitating animal calls) and “pooh-pooh” (instinctive cries of pain, anger and joy). All three are speculation.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "干重活时发出的有节奏的号子 → <b>yo-he-ho</b> theory（哟嘿嗬说）。对比：bow-wow 是模仿动物叫声，pooh-pooh 是本能的痛、怒、喜的叫声。三个都只是猜测。"
  },
  "BF4": {
   "n": 19,
@@ -330,7 +348,8 @@ window.QUESTIONS = {
   "answer": "textual",
   "alist": [],
   "expl": "The textual function creates relevance to context.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "Halliday 的三大元功能（metafunctions）：ideational（概念）、interpersonal（人际）、<b>textual</b>（语篇）。textual 负责组织信息、让话语贴合语境（creates relevance to context）。"
  },
  "MCQ5": {
   "n": 20,
@@ -351,7 +370,8 @@ window.QUESTIONS = {
   "answer": "A",
   "alist": [],
   "expl": "It states a fact about the world; the informative function is also called the ideational function.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "这句话陈述的是一个关于世界的事实，属于信息功能（<b>informative</b>），在功能语法里也叫 ideational function，对应 Jakobson 的 referential。"
  },
  "TF6": {
   "n": 21,
@@ -367,7 +387,8 @@ window.QUESTIONS = {
   "answer": "False",
   "alist": [],
   "expl": "Nida estimates information exchange is probably not more than 20 percent; much of what we say serves emotive and interpersonal ends.",
-  "stemKind": "Statement"
+  "stemKind": "Statement",
+  "zx": "Nida 估计，信息交换大概<b>不到 20%</b>（not more than 20 percent），大部分话是在表达情感、维持关系（emotive、interpersonal）。"
  },
  "MCQ6": {
   "n": 22,
@@ -388,7 +409,8 @@ window.QUESTIONS = {
   "answer": "B",
   "alist": [],
   "expl": "The performative function can extend to the control of reality on magical or religious occasions.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "“碎碎（岁岁）平安”是想用一句话去影响看不见的力量，属于施为功能（<b>performative</b>）延伸到 control of reality 的用法，常见于巫术或宗教场合。关键在谐音：碎 = 岁。"
  },
  "BF5": {
   "n": 23,
@@ -404,7 +426,8 @@ window.QUESTIONS = {
   "answer": "Malinowski",
   "alist": [],
   "expl": "Bronisław Malinowski, anthropologist.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "phatic communion（寒暄交谈）这个术语来自人类学家 <b>Malinowski</b>（马林诺夫斯基）对特罗布里恩群岛居民（Trobriand Islanders）的研究。"
  },
  "MCQ7": {
   "n": 24,
@@ -428,7 +451,8 @@ window.QUESTIONS = {
   "answer": "B",
   "alist": [],
   "expl": "Talk about the weather states the obvious; its purpose is to keep a comfortable social contact, not to inform.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "聊天气是在说大家都知道的事，目的不是传递信息，而是保持舒服的社交接触，所以是寒暄功能（<b>phatic</b>）。"
  },
  "TE5": {
   "n": 25,
@@ -444,7 +468,8 @@ window.QUESTIONS = {
   "answer": "A term from Malinowski’s study of Trobriand Islanders, referring to the social interaction of language: small, seemingly meaningless expressions (<i>Good morning</i>, <i>Bless you</i>, <i>Nice day</i>) used to maintain a comfortable relationship between people without involving any factual content. They show that a channel of communication is open. Topics differ across cultures.",
   "alist": [],
   "expl": "",
-  "stemKind": "Term"
+  "stemKind": "Term",
+  "zx": "关键词：Malinowski、<b>social interaction</b>（语言的社交互动作用）、看似没意义的小话（Good morning、Bless you），<b>without any factual content</b>（不含实际信息），作用是表明 <b>channel of communication is open</b>（交流渠道是通的）。不同文化寒暄的话题不同。"
  },
  "BF6": {
   "n": 26,
@@ -460,7 +485,8 @@ window.QUESTIONS = {
   "answer": "metalingual",
   "alist": [],
   "expl": "E.g. <i>the word “book”</i> refers to the sign itself. This makes language infinitely self-reflexive.",
-  "stemKind": "Question"
+  "stemKind": "Question",
+  "zx": "用语言谈论语言本身，就是元语言功能（<b>metalingual</b>），比如说 the word “book” 时指的是 book 这个词。它让语言可以无限地自我反思（self-reflexive）。"
  }
 };
 window.QORDER = ["TF1", "BF1", "TF2", "MCQ1", "TF3", "ESSAY1", "TF4", "TE1", "TF5", "MCQ2", "TE2", "BF2", "TE3", "ESSAY2", "MCQ3", "TE4", "MCQ4", "BF3", "BF4", "MCQ5", "TF6", "MCQ6", "BF5", "MCQ7", "TE5", "BF6"];

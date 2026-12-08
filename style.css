@@ -235,6 +235,8 @@ table.t tr.on td{background:var(--hl)}
 .ans .av.long li{font-size:23px;line-height:1.42;margin-bottom:4px}
 .ans .ax{font-size:24px;line-height:1.5;color:var(--ink2)}
 .ans .ax.en{font-family:var(--en)}
+.ans .axl{display:inline-block;font-size:16px;color:var(--flax);background:var(--gold);padding:0 8px;margin-right:8px;vertical-align:3px}
+.ans .ax b{color:var(--moss)}
 .blank{display:inline-block;min-width:150px;border-bottom:2px solid var(--ink);text-align:center;transition:all .4s;color:transparent}
 .blank.fill{color:var(--moss);font-weight:700;border-color:var(--moss);background:var(--hl);padding:0 10px}
 

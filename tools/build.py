@@ -15,6 +15,8 @@ def _v(m):
     return m.group(1) + f + '?v=' + h + '"'
 _ih = re.sub(r'((?:src|href)=")((?:js|vendor)/[^"?]+|style\.css)"', _v, _ih)
 open(DIST + '/index.html', 'w', encoding='utf-8').write(_ih)
+_q = _ih.replace('<title>第一章 1.1–1.5 · Invitations to Linguistics · 小组讲题</title>', '<title>第一章 1.1–1.5 · 题目讲解</title>').replace('<script src="js/data.js', '<script>window.TALK_MODE="q";</script><script src="js/data.js', 1)
+open(DIST + '/questions.html', 'w', encoding='utf-8').write(_q)
 shutil.copy(H + '/README.md', DIST + '/README.md')
 # single file
 def datauri(path):
@@ -35,4 +37,5 @@ html = html.replace('<script>(function () {', '<script>window.PLATE_DATA=' + jso
 os.makedirs(SINGLE, exist_ok=True)
 out = SINGLE + '/第1章讲题_1.1-1.5_双屏遥控.html'
 open(out, 'w', encoding='utf-8').write(html)
+open(SINGLE + '/第1章_只有题目_1.1-1.5_双屏遥控.html', 'w', encoding='utf-8').write(html.replace('<script>', '<script>window.TALK_MODE="q";</script><script>', 1))
 print('dist ok; single', os.path.getsize(out) // 1024, 'KB')

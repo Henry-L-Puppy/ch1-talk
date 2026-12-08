@@ -56,6 +56,9 @@ for b in blocks:
     out[qid] = q
     order.append(qid)
 
+zx = json.load(open(os.path.join(here, 'explain_zh.json'), encoding='utf-8'))
+for k, q in out.items():
+    q['zx'] = zx.get(k, '')
 js = '/* 由 gen_questions.py 从 questions.md 生成，请改 md 后重新生成 */\nwindow.QUESTIONS = ' + json.dumps(out, ensure_ascii=False, indent=1) + ';\nwindow.QORDER = ' + json.dumps(order) + ';\n'
 open(os.path.join(here, 'src/js/questions.js'), 'w', encoding='utf-8').write(js)
 print(len(out), 'questions:', ' '.join(order))
