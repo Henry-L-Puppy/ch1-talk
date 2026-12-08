@@ -8,6 +8,13 @@ subprocess.run(['python3', H + '/mkfont.py'], check=True, cwd=H)
 if os.path.exists(DIST): shutil.rmtree(DIST)
 shutil.copytree(SRC, DIST)
 open(DIST + '/.nojekyll', 'w').close()
+import hashlib
+_ih = open(DIST + '/index.html', encoding='utf-8').read()
+def _v(m):
+    f = m.group(2); h = hashlib.md5(open(SRC + '/' + f, 'rb').read()).hexdigest()[:8]
+    return m.group(1) + f + '?v=' + h + '"'
+_ih = re.sub(r'((?:src|href)=")((?:js|vendor)/[^"?]+|style\.css)"', _v, _ih)
+open(DIST + '/index.html', 'w', encoding='utf-8').write(_ih)
 shutil.copy(H + '/README.md', DIST + '/README.md')
 # single file
 def datauri(path):
