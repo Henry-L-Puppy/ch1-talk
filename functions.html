@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>语言功能三栏对照 · Jakobson × 课本 × Halliday</title>
+<title>第一章难点对照 · 识别特征 + 语言功能</title>
 <style>
 @font-face{font-family:"Fell";src:url(assets/fonts/im-fell-english-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Fell";font-style:italic;src:url(assets/fonts/im-fell-english-latin-400-italic.woff2) format("woff2")}
@@ -68,15 +68,78 @@ i.en{font-style:italic}
  h1{font-size:26px}
  .wrap{padding:8px 6px 30px} .frame{padding:16px 14px 20px;outline-offset:-5px}
 }
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.toc a{font-size:15px;color:var(--moss);border:1px solid var(--moss);padding:3px 12px;text-decoration:none;background:var(--page)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table.mini{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0;background:#fff8}
+table.mini th{background:var(--moss);color:var(--flax);font-weight:400;text-align:left;padding:5px 8px;font-size:14px}
+table.mini td{border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top;line-height:1.45}
+table.mini td small{color:var(--ink2)}
+table.mini.big{font-size:16px}
+table.mini .zh{font-family:var(--zh);color:var(--ink2);font-size:14px;display:block}
+.warnp{background:rgba(246,233,201,.9);border-left:3px solid var(--gold);padding:8px 10px;font-size:15px}
+.card .ex{font-family:var(--en);font-style:italic;color:var(--ink2)}
+.card .ex .zh{font-family:var(--zh);font-style:normal;font-size:14px}
+@media (max-width:900px){.pairs{grid-template-columns:1fr} table.mini.big{font-size:13px}}
 </style>
 </head>
 <body><div class="wrap"><div class="frame">
 
-<div class="kick">1.5 Functions of Language · 对照总图</div>
-<h1>Jakobson、课本、Halliday：三套“语言功能”放在一起看</h1>
-<div class="sub">Who asked which question, and how the three lists line up.</div>
+<div class="kick">Chapter 1 · 1.3 Design Features &amp; 1.5 Functions · 难点对照</div>
+<h1>第一章两个难点：识别特征怎么分，三套语言功能怎么对</h1>
+<div class="sub">Design features that look alike, and three lists of functions side by side.</div>
+<nav class="toc"><a href="#df">甲 · 四个识别特征的易混点</a><a href="#fn">乙 · Jakobson × 课本 × Halliday</a><a href="#hal">丙 · Halliday 为什么是三个</a></nav>
 
-<h2>一、他们各自在回答什么问题</h2>
+<h2 id="df">甲、四个识别特征：最容易混的几对</h2>
+<div class="pairs">
+ <div class="card">
+  <h3>① 任意性 <span class="en">arbitrariness</span> × 二层性 <span class="en">duality</span></h3>
+  <p>两个都说到“声音没有意义”，但问的是两个问题。拿 <i class="en">cat</i> 来看：</p>
+  <table class="mini">
+   <tr><th></th><th>任意性</th><th>二层性</th></tr>
+   <tr><td>问什么</td><td>为什么 /kæt/ 表示“猫”？形式和意义之间有没有理由</td><td><i class="en">cat</i> 是怎么搭出来的？语言单位的结构</td></tr>
+   <tr><td>回答</td><td>没有理由：汉语 māo，法语 chat</td><td>/k/ /æ/ /t/ 单个都没意义，组合起来才有；还能拼成 <i class="en">act</i>、<i class="en">tack</i></td></tr>
+   <tr><td>“没有意义”指</td><td>音和义之间<b>没有天然联系</b></td><td>单个音<b>本身不带意义</b></td></tr>
+   <tr><td>题干信号</td><td class="en">no natural / logical connection; onomatopoeia; convention</td><td class="en">meaningless elements → meaningful units; two levels; primary / secondary</td></tr>
+  </table>
+  <p class="warnp">两边都用 <i class="en">level</i> 这个词，意思不同。任意性的 levels 是“在哪个层面检查任意性”（语素的音义 → 句法 → 规约），每层问的都是“有没有理由”，答案是程度不同：pin / bin 这种语音单位最任意，句法最不任意。二层性的 levels 是“结构有两层”：没意义的音一层，有意义的单位一层。</p>
+ </div>
+ <div class="card">
+  <h3>② 二层性 <span class="en">duality</span> × 创造性 <span class="en">creativity</span></h3>
+  <p><b>二层性是结构</b>：底下没意义的音，上面有意义的词。<b>创造性是能力</b>：说出从没听过的句子。</p>
+  <p>关系：<b>二层性 + 递归性（recursiveness）→ 创造性</b>。二层性是来源之一，两者不等同。</p>
+  <p class="ex en">He bought a book which was written by a teacher who taught in a school which… <span class="zh">（递归，句子能无限加长）</span></p>
+  <h3 style="margin-top:14px">③ 二层性 × 层级性 <span class="en">hierarchy</span></h3>
+  <p>语言有很多层：音 → 音节 → 语素 → 词 → 句子 → 语篇。二层性只关心其中一条分界：音节以下<b>没意义</b>，语素以上<b>有意义</b>。另外，二层性跟“一个词两个意思”无关。</p>
+ </div>
+ <div class="card">
+  <h3>④ 任意性 × 规约性 <span class="en">convention</span></h3>
+  <p>同一件事的两面。<b>任意性</b>说起名的时候：叫什么都行，没有理由。<b>规约性</b>说起完以后：大家约定了，个人不能乱改。</p>
+  <p class="ex en">Arbitrariness makes language potentially creative; conventionality makes learning a language laborious.</p>
+  <p>选“完全任意的词”：挑跟声音毫无关系的（<i class="en">tree</i>），排除拟声词（<i class="en">bang, crash, rumble</i>）。</p>
+ </div>
+ <div class="card">
+  <h3>⑤ 动物到底缺哪一个</h3>
+  <table class="mini">
+   <tr><th>现象</th><th>缺的特征</th></tr>
+   <tr><td>长尾猴“豹子来了”是一整声，拆不开</td><td><b>二层性</b></td></tr>
+   <tr><td>鸟叫、交通灯只有固定几种信号</td><td><b>创造性</b></td></tr>
+   <tr><td>狗只对眼前的陌生人叫，说不出“主人过几天回来”</td><td><b>移位性</b></td></tr>
+   <tr><td>蜜蜂舞蹈能报告远处的花蜜，但只能谈花蜜</td><td>有<b>一点</b>移位性，没有创造性</td></tr>
+  </table>
+  <p>动物会<b>交流</b>（communicate），但没有<b>语言</b>。所以 “Only human beings are able to communicate.” 是错的。</p>
+ </div>
+</div>
+<div class="tests" style="margin-top:14px">
+ <div><b>任意性</b>no natural connection · onomatopoeia · convention</div>
+ <div><b>二层性</b>meaningless sounds → meaningful units · two levels</div>
+ <div><b>创造性</b>new sentences · never heard · recursive · innumerable</div>
+ <div><b>移位性</b>not present · time and place · here and now</div>
+</div>
+
+<div id="fn"></div>
+
+<h2>乙、语言功能 ① 他们各自在回答什么问题</h2>
 <div class="why">
  <div class="card">
   <h3>Jakobson 的六功能（1960）</h3>
@@ -105,7 +168,7 @@ i.en{font-style:italic}
 </div>
 <div class="one">一句话记区别：<b>Jakobson 给一句话挑一个主要功能</b>；<b>Halliday 说一句话同时有三层</b>；<b>课本是把两家和别人的说法拼成的讲课清单</b>。</div>
 
-<h2>二、三栏对照：概念相同的放在同一行</h2>
+<h2>乙、语言功能 ② 三栏对照：概念相同的放在同一行</h2>
 <div class="grid">
  <div class="h">Jakobson 1960<small>言语事件六要素 → 六功能</small></div>
  <div class="h">课本 1.5<small>七功能（为讲课方便）</small></div>
@@ -159,7 +222,7 @@ i.en{font-style:italic}
 </div>
 <p class="legend">读法：横着看是“同一个概念在三套里叫什么”；竖着看是“一套框架的全貌”。灰色斜体表示那套框架没有这个类。Halliday 一栏写 interpersonal 的几行，在他那里都归同一个元功能，课本把它拆成了好几个。</p>
 
-<h2>三、两个容易卡住的点</h2>
+<h2>乙、语言功能 ③ 两个容易卡住的点</h2>
 <div class="why" style="grid-template-columns:1fr 1fr">
  <div class="card"><h3>同一句话，在两套框架里怎么分析</h3>
   <p class="ex en">Honestly, I think the exam will be easy tomorrow.</p>
@@ -172,7 +235,7 @@ i.en{font-style:italic}
  </div>
 </div>
 
-<h2>四、做题时这样认</h2>
+<h2>乙、语言功能 ④ 做题时这样认</h2>
 <div class="tests">
  <div><b>informative</b>陈述一个事实</div>
  <div><b>interpersonal</b>称呼、表明身份、口号</div>
@@ -184,5 +247,39 @@ i.en{font-style:italic}
  <div><b>Halliday 三个</b>ideational · interpersonal · textual</div>
 </div>
 
-<div class="foot">依据：胡壮麟《语言学教程》第五版 1.5；Jakobson, “Closing Statement: Linguistics and Poetics” (1960)；Halliday, “Language Structure and Language Function” (1970)，<i>Learning How to Mean</i> (1975)。</div>
+
+<h2 id="hal">丙、Halliday 为什么是三个元功能，凭什么这样分</h2>
+<div class="card">
+ <h3>他的证据来自语法：一个小句可以被分析三遍，三遍互不干扰</h3>
+ <p>拿一句话，从三个角度各切一次：</p>
+ <table class="mini big">
+  <tr><th>角度</th><th class="en" colspan="5">The teacher · gave · us · the answers · yesterday.</th><th>改一改看看</th></tr>
+  <tr><td><b>ideational</b><br><small>谁对谁做了什么（及物性 transitivity）</small></td><td>Actor 动作者</td><td>Process 过程</td><td>Recipient 接受者</td><td>Goal 目标</td><td>Circumstance 环境</td><td class="en">The student gave us the answers yesterday. <span class="zh">换了做事的人，只有这一层变</span></td></tr>
+  <tr><td><b>interpersonal</b><br><small>说话人和听话人的交换（语气 mood）</small></td><td colspan="2">Subject + Finite → 陈述语气，在“给出信息”</td><td colspan="3">Residue 剩余部分</td><td class="en">Did the teacher give us the answers yesterday? <span class="zh">变成提问，事件没变</span></td></tr>
+  <tr><td><b>textual</b><br><small>从哪儿说起（主位 theme）</small></td><td>Theme 主位</td><td colspan="4">Rheme 述位</td><td class="en">Yesterday the teacher gave us the answers. <span class="zh">换了出发点，事件和语气都没变</span></td></tr>
+ </table>
+ <p>三种改法各动一层，另外两层不受影响。Halliday 的推论是：语法里存在三套<b>彼此独立</b>的选择系统，所以语言有三种基本功能，而且<b>每句话同时</b>在三个系统里做了选择。这也是“元”（meta-）的意思：这三种功能是语言系统本身的组织原则，不是对用途的分类。</p>
+</div>
+<div class="why" style="margin-top:16px">
+ <div class="card"><h3>为什么正好是三个</h3>
+  <p>任何一次用语言，都躲不开三件事：</p>
+  <p>① <b>说的是什么</b>：总得讲点经验或逻辑关系 → ideational（课本：constructs a model of experience as well as logical relations）</p>
+  <p>② <b>说给谁、什么关系</b>：总有说话人、听话人、态度 → interpersonal（enacts social relationships）</p>
+  <p>③ <b>怎么组织成话</b>：前两样要变成连贯的、贴合上下文的话语才能传出去 → textual（creates relevance to context）</p>
+  <p>前两个对着语言外面的世界和人，第三个是语言内部让前两个得以实现的功能，Halliday 称它为 enabling function。</p>
+ </div>
+ <div class="card"><h3>跟儿童七功能的关系</h3>
+  <p>他观察儿子 Nigel 时发现，小孩早期<b>一句话只干一件事</b>：要东西（instrumental）、指使人（regulatory）、打招呼（interactional）、表达自己（personal）、问为什么（heuristic）、假装（imaginative）、告诉你一件事（representational）。</p>
+  <p>到了成人，<b>一句话同时干好几件事</b>，功能被“编”进了语法，于是概括成三大元功能。这也解释了他和 Jakobson 的区别：Jakobson 给一句话挑主导功能，Halliday 认为一句话本来就三层同时都有。</p>
+ </div>
+ <div class="card"><h3>考试怎么用</h3>
+  <p>记三个名字和各自一句定义：</p>
+  <p class="en"><b>ideational</b>: constructs a model of experience and logical relations</p>
+  <p class="en"><b>interpersonal</b>: enacts social relationships</p>
+  <p class="en"><b>textual</b>: creates relevance to context</p>
+  <p>课本的 informative 就是 ideational；课本的 interpersonal 及其下的 performative、emotive、phatic 都落在 interpersonal；课本没有单列 textual，lion / unicorn 的例子其实属于它。</p>
+ </div>
+</div>
+
+<div class="foot">依据：胡壮麟《语言学教程》第五版 1.3、1.5；Halliday, <i>An Introduction to Functional Grammar</i> (1985/1994)；Jakobson, “Closing Statement: Linguistics and Poetics” (1960)；Halliday, “Language Structure and Language Function” (1970)，<i>Learning How to Mean</i> (1975)。</div>
 </div></div></body></html>
